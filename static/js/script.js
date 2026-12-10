@@ -4,6 +4,8 @@
 
   const sidebar = document.getElementById("sidebar");
   const sidebarToggle = document.getElementById("sidebar-toggle");
+  const sidebarBackdrop = document.getElementById("sidebar-backdrop");
+  const topbarPageTitle = document.getElementById("topbar-page-title");
   const navItems = document.querySelectorAll(".nav-item[data-section]");
   const jumpButtons = document.querySelectorAll(".jump-section-btn[data-target]");
   const sections = document.querySelectorAll(".dashboard-section");
@@ -41,6 +43,14 @@
     const targetSection = document.getElementById(`section-${sectionName}`);
     if (!targetSection) return;
 
+    const sectionTitles = {
+      overview: "Overview",
+      "health-monitor": "Health Monitor",
+      "api-explorer": "API Explorer",
+      "system-info": "System Information",
+      "about-project": "About Project"
+    };
+
     sections.forEach((sec) => sec.classList.remove("active"));
     targetSection.classList.add("active");
 
@@ -48,8 +58,14 @@
       btn.classList.toggle("active", btn.getAttribute("data-section") === sectionName);
     });
 
+    if (topbarPageTitle) topbarPageTitle.textContent = sectionTitles[sectionName] || "Overview";
+
     if (sidebar && sidebar.classList.contains("open")) {
       sidebar.classList.remove("open");
+      if (sidebarToggle) sidebarToggle.setAttribute("aria-expanded", "false");
+    }
+    if (sidebarBackdrop) {
+      sidebarBackdrop.classList.remove("open");
     }
     window.location.hash = sectionName;
   }
@@ -192,7 +208,19 @@
   }
 
   if (sidebarToggle && sidebar) {
-    sidebarToggle.addEventListener("click", () => sidebar.classList.toggle("open"));
+    sidebarToggle.addEventListener("click", () => {
+      const isOpen = sidebar.classList.toggle("open");
+      sidebarToggle.setAttribute("aria-expanded", String(isOpen));
+      if (sidebarBackdrop) sidebarBackdrop.classList.toggle("open", isOpen);
+    });
+  }
+
+  if (sidebarBackdrop) {
+    sidebarBackdrop.addEventListener("click", () => {
+      sidebar.classList.remove("open");
+      sidebarBackdrop.classList.remove("open");
+      if (sidebarToggle) sidebarToggle.setAttribute("aria-expanded", "false");
+    });
   }
 
   navItems.forEach((btn) => {

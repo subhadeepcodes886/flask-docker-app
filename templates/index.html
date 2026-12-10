@@ -3,414 +3,236 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#080d18">
   <title>{{ status.app_name }}</title>
   <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
 </head>
 <body>
-  <div class="page-bg"></div>
+  <div class="ambient-grid" aria-hidden="true"></div>
 
   <div class="app-shell">
-    <!-- Sidebar Navigation -->
-    <aside id="sidebar" class="sidebar" aria-label="Dashboard Navigation">
+    <aside id="sidebar" class="sidebar" aria-label="Dashboard navigation">
       <div class="sidebar-brand">
-        <div class="brand-icon" aria-hidden="true">
+        <div class="brand-mark" aria-hidden="true">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-            <rect x="2" y="3" width="20" height="14" rx="2"></rect>
-            <path d="M8 21h8"></path>
-            <path d="M12 17v4"></path>
-            <path d="m7 10 3 2-3 2"></path>
-            <path d="M13 14h4"></path>
+            <rect x="3" y="4" width="18" height="13" rx="2"></rect>
+            <path d="M8 21h8M12 17v4"></path>
+            <path d="m7 11 3-3 3 3M13 8h4"></path>
           </svg>
         </div>
-        <div>
-          <div class="brand-title">Flask Docker</div>
-          <div class="brand-sub">Control Center v{{ status.version }}</div>
+        <div class="brand-copy">
+          <strong>Flask Docker</strong>
+          <span>Control Center</span>
         </div>
       </div>
 
       <nav class="sidebar-nav">
         <button type="button" class="nav-item active" data-section="overview">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-            <rect x="3" y="3" width="7" height="9" rx="1"></rect>
-            <rect x="14" y="3" width="7" height="5" rx="1"></rect>
-            <rect x="14" y="12" width="7" height="9" rx="1"></rect>
-            <rect x="3" y="16" width="7" height="5" rx="1"></rect>
-          </svg>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="7" height="7" rx="1.5"></rect><rect x="14" y="3" width="7" height="7" rx="1.5"></rect><rect x="3" y="14" width="7" height="7" rx="1.5"></rect><rect x="14" y="14" width="7" height="7" rx="1.5"></rect></svg>
           <span>Overview</span>
         </button>
-
         <button type="button" class="nav-item" data-section="health-monitor">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M22 12h-4l-3 9L9 3l-3 9H2"></path>
-          </svg>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h4l2.5-6 4.5 12 3-6H21"></path></svg>
           <span>Health Monitor</span>
         </button>
-
         <button type="button" class="nav-item" data-section="api-explorer">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-            <polyline points="16 18 22 12 16 6"></polyline>
-            <polyline points="8 6 2 12 8 18"></polyline>
-          </svg>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m8 9-4 3 4 3M16 9l4 3-4 3M14 5l-4 14"></path></svg>
           <span>API Explorer</span>
         </button>
-
         <button type="button" class="nav-item" data-section="system-info">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-            <rect x="4" y="4" width="16" height="16" rx="2"></rect>
-            <rect x="9" y="9" width="6" height="6"></rect>
-            <path d="M15 2v2M9 2v2M15 20v2M9 20v2M2 15h2M2 9h2M20 15h2M20 9h2"></path>
-          </svg>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2"></rect><rect x="9" y="9" width="6" height="6" rx="1"></rect><path d="M9 1v3M15 1v3M9 20v3M15 20v3M1 9h3M1 15h3M20 9h3M20 15h3"></path></svg>
           <span>System Information</span>
         </button>
-
         <button type="button" class="nav-item" data-section="about-project">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-            <circle cx="12" cy="12" r="10"></circle>
-            <path d="M12 16v-4"></path>
-            <path d="M12 8h.01"></path>
-          </svg>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><path d="M12 11v6M12 7h.01"></path></svg>
           <span>About Project</span>
         </button>
       </nav>
 
       <div class="sidebar-footer">
-        <div class="sidebar-meta-row">
-          <span>Runtime</span>
+        <div class="runtime-orbit" aria-hidden="true"><span></span></div>
+        <div>
+          <small>Runtime</small>
           <strong>{{ system.environment.runtime_mode }}</strong>
         </div>
-        <div class="sidebar-meta-row">
-          <span>Port</span>
-          <code>{{ status.port }}</code>
-        </div>
+        <code>{{ status.port }}</code>
       </div>
     </aside>
+    <button id="sidebar-backdrop" class="sidebar-backdrop" type="button" aria-label="Close navigation"></button>
 
-    <!-- Main Workspace -->
     <div class="workspace">
-      <!-- Top Navigation Bar -->
       <header class="topbar">
         <div class="topbar-left">
-          <button id="sidebar-toggle" type="button" class="icon-btn" aria-label="Toggle sidebar">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
-              <path d="M3 6h18M3 12h18M3 18h18"></path>
-            </svg>
+          <button id="sidebar-toggle" type="button" class="icon-btn" aria-label="Toggle sidebar" aria-expanded="false">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"></path></svg>
           </button>
           <div>
-            <h1>{{ status.app_name }}</h1>
-            <p class="subtitle">{{ status.welcome_message }}</p>
+            <span class="topbar-eyebrow">Control Center</span>
+            <h1 id="topbar-page-title">Overview</h1>
           </div>
         </div>
-
         <div class="topbar-right">
           <span id="global-status-pill" class="status-pill {{ 'status-healthy' if health.healthy else 'status-unhealthy' }}">
-            <span class="pulse-dot"></span>
+            <span class="status-dot"></span>
             <span id="global-status-text">{{ status.status }}</span>
           </span>
-          <span class="version-chip">v{{ status.version }}</span>
-          <span class="env-chip">{{ system.environment.runtime_mode }}</span>
+          <span class="topbar-chip">v{{ status.version }}</span>
+          <span class="topbar-chip topbar-env">{{ system.environment.runtime_mode }}</span>
         </div>
       </header>
 
       <main class="main-content">
-        <!-- SECTION 1: OVERVIEW -->
         <section id="section-overview" class="dashboard-section active" aria-labelledby="overview-heading">
-          <div class="section-header">
+          <div class="welcome-row">
             <div>
-              <h2 id="overview-heading">Application Overview</h2>
-              <p class="section-desc">Live metrics served directly from the Python Flask backend.</p>
+              <span class="section-kicker">Workspace / Overview</span>
+              <h2 id="overview-heading">Welcome to {{ status.app_name }}</h2>
+              <p>{{ status.welcome_message }} Monitor the service, inspect APIs, and review the runtime in one place.</p>
             </div>
-            <div class="timestamp-box">
-              <span class="label">Server Timestamp:</span>
+            <div class="timestamp-card">
+              <span>Server time</span>
               <code id="overview-timestamp">{{ status.timestamp }}</code>
             </div>
           </div>
 
           <div class="kpi-grid">
-            <article class="kpi-card">
-              <span class="kpi-label">Application Name</span>
-              <strong class="kpi-value kpi-value-sm">{{ status.app_name }}</strong>
-              <span class="kpi-foot">Version {{ status.version }}</span>
+            <article class="kpi-card kpi-primary">
+              <div class="kpi-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20 12a8 8 0 1 1-16 0 8 8 0 0 1 16 0Z"></path><path d="m8.5 12 2.2 2.2 4.8-5"></path></svg>
+              </div>
+              <div>
+                <span class="kpi-label">Application status</span>
+                <strong id="overview-status" class="kpi-value {{ 'text-green' if health.healthy else 'text-red' }}">{{ status.status }}</strong>
+                <span class="kpi-foot">Uptime <code id="overview-uptime">{{ status.uptime_seconds }}</code>s</span>
+              </div>
             </article>
-
             <article class="kpi-card">
-              <span class="kpi-label">Application Status</span>
-              <strong id="overview-status" class="kpi-value {{ 'text-green' if health.healthy else 'text-red' }}">{{ status.status }}</strong>
-              <span class="kpi-foot">Uptime: <span id="overview-uptime">{{ status.uptime_seconds }}</span>s</span>
+              <div class="kpi-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="14" rx="2"></rect><path d="M8 21h8M12 18v3"></path></svg></div>
+              <div><span class="kpi-label">Backend</span><strong class="kpi-value kpi-value-sm">{{ status.backend }}</strong><span class="kpi-foot">Port <code>{{ status.port }}</code></span></div>
             </article>
-
             <article class="kpi-card">
-              <span class="kpi-label">Backend &amp; Port</span>
-              <strong class="kpi-value kpi-value-sm">{{ status.backend }}</strong>
-              <span class="kpi-foot">Listening on port <code>{{ status.port }}</code></span>
+              <div class="kpi-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m12 2 7 4v8l-7 8-7-8V6l7-4Z"></path><path d="m5 6 7 4 7-4M12 10v12"></path></svg></div>
+              <div><span class="kpi-label">Python</span><strong class="kpi-value text-cyan">{{ status.python_version }}</strong><span class="kpi-foot">Standard runtime</span></div>
             </article>
-
             <article class="kpi-card">
-              <span class="kpi-label">Python Version</span>
-              <strong class="kpi-value text-cyan">{{ status.python_version }}</strong>
-              <span class="kpi-foot">Standard runtime</span>
-            </article>
-
-            <article class="kpi-card">
-              <span class="kpi-label">Flask Version</span>
-              <strong class="kpi-value text-blue">{{ status.flask_version }}</strong>
-              <span class="kpi-foot"><span id="overview-endpoint-count">{{ status.endpoint_count }}</span> active endpoints</span>
+              <div class="kpi-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m8 9-4 3 4 3M16 9l4 3-4 3M14 5l-4 14"></path></svg></div>
+              <div><span class="kpi-label">API endpoints</span><strong class="kpi-value"><span id="overview-endpoint-count">{{ status.endpoint_count }}</span></strong><span class="kpi-foot">Flask <code>{{ status.flask_version }}</code></span></div>
             </article>
           </div>
 
-          <!-- Quick Status Cards inside Overview -->
-          <div class="two-col-grid">
-            <article class="panel">
+          <div class="overview-grid">
+            <article class="panel health-summary">
               <div class="panel-header">
-                <div>
-                  <h3>Quick Health Summary</h3>
-                  <p class="section-desc">Backed by <code>GET /health</code></p>
-                </div>
-                <button type="button" class="btn btn-secondary jump-section-btn" data-target="health-monitor">
-                  Open Health Monitor
-                </button>
+                <div><span class="panel-kicker">Live check</span><h3>Health summary</h3></div>
+                <button type="button" class="btn btn-ghost jump-section-btn" data-target="health-monitor">Open monitor <span aria-hidden="true">→</span></button>
               </div>
-              <div class="checks-mini-grid">
-                <div class="mini-check">
-                  <span>Flask Server</span>
-                  <strong class="text-green">{{ health.checks.flask_server }}</strong>
-                </div>
-                <div class="mini-check">
-                  <span>Dashboard Template</span>
-                  <strong class="text-green">{{ health.checks.dashboard_template }}</strong>
-                </div>
+              <div class="health-summary-status">
+                <div class="health-ring {{ 'healthy' if health.healthy else 'unhealthy' }}"><span class="status-dot"></span></div>
+                <div><strong>{{ 'Healthy' if health.healthy else 'Unhealthy' }}</strong><span>All dashboard checks</span></div>
               </div>
-              <p class="muted-note">Last server check: <code id="overview-health-time">{{ health.timestamp }}</code></p>
+              <div class="check-list">
+                <div><span>Flask server</span><strong>{{ health.checks.flask_server }}</strong></div>
+                <div><span>Dashboard template</span><strong>{{ health.checks.dashboard_template }}</strong></div>
+              </div>
+              <p class="panel-note">Last check <code id="overview-health-time">{{ health.timestamp }}</code></p>
             </article>
 
-            <article class="panel">
+            <article class="panel routes-panel">
               <div class="panel-header">
-                <div>
-                  <h3>Registered Flask Routes</h3>
-                  <p class="section-desc">Live endpoints discovered from Flask <code>url_map</code></p>
-                </div>
-                <button type="button" class="btn btn-secondary jump-section-btn" data-target="api-explorer">
-                  Open API Explorer
-                </button>
+                <div><span class="panel-kicker">Route catalog</span><h3>Registered endpoints</h3></div>
+                <button type="button" class="btn btn-ghost jump-section-btn" data-target="api-explorer">Explore <span aria-hidden="true">→</span></button>
               </div>
               <div class="quick-routes">
                 {% for ep in status.endpoints %}
-                <div class="quick-route-row">
-                  <span class="method-badge">GET</span>
-                  <code>{{ ep.path }}</code>
-                  <span class="route-hint">{{ ep.description }}</span>
-                </div>
+                <div class="quick-route-row"><span class="method-badge">GET</span><code>{{ ep.path }}</code><span class="route-description">{{ ep.description }}</span></div>
                 {% endfor %}
               </div>
             </article>
           </div>
         </section>
 
-        <!-- SECTION 2: HEALTH MONITOR -->
         <section id="section-health-monitor" class="dashboard-section" aria-labelledby="health-heading">
           <div class="section-header">
-            <div>
-              <h2 id="health-heading">Health Monitor</h2>
-              <p class="section-desc">Real-time polling against <code>GET /health</code> with v1 compatibility preserved.</p>
-            </div>
+            <div><span class="section-kicker">Diagnostics</span><h2 id="health-heading">Health Monitor</h2><p class="section-desc">Live polling against <code>GET /health</code>.</p></div>
             <div class="health-controls">
-              <label class="auto-toggle">
-                <input type="checkbox" id="auto-refresh-toggle" checked>
-                <span>Auto-refresh (10s)</span>
-              </label>
-              <button id="refresh-health-btn" type="button" class="btn btn-primary">
-                Refresh Health
-              </button>
+              <label class="auto-toggle"><input type="checkbox" id="auto-refresh-toggle" checked><span class="toggle-track"></span><span>Auto-refresh 10s</span></label>
+              <button id="refresh-health-btn" type="button" class="btn btn-primary">Refresh health</button>
             </div>
           </div>
-
           <article class="panel">
             <div class="health-badge-row">
-              <span id="health-status-badge" class="status-pill {{ 'status-healthy' if health.healthy else 'status-unhealthy' }}">
-                <span class="pulse-dot"></span>
-                <span id="health-status-label">{{ 'Healthy (HTTP 200)' if health.healthy else 'Unhealthy' }}</span>
-              </span>
-              <span class="check-time">Latest Check: <code id="health-last-checked">{{ health.timestamp }}</code></span>
+              <span id="health-status-badge" class="status-pill {{ 'status-healthy' if health.healthy else 'status-unhealthy' }}"><span class="status-dot"></span><span id="health-status-label">{{ 'Healthy (HTTP 200)' if health.healthy else 'Unhealthy' }}</span></span>
+              <span class="check-time">Latest check <code id="health-last-checked">{{ health.timestamp }}</code></span>
             </div>
-
             <div id="health-error-banner" class="error-banner hidden" role="alert"></div>
-
             <div class="checks-mini-grid">
-              <div class="mini-check">
-                <span>Flask Server</span>
-                <strong id="check-flask-server" class="text-green">{{ health.checks.flask_server }}</strong>
-              </div>
-              <div class="mini-check">
-                <span>Dashboard Template</span>
-                <strong id="check-template" class="text-green">{{ health.checks.dashboard_template }}</strong>
-              </div>
+              <div class="mini-check"><div><small>Service</small><span>Flask Server</span></div><strong id="check-flask-server" class="text-green">{{ health.checks.flask_server }}</strong></div>
+              <div class="mini-check"><div><small>Template</small><span>Dashboard</span></div><strong id="check-template" class="text-green">{{ health.checks.dashboard_template }}</strong></div>
             </div>
-
-            <div class="code-box-wrap">
-              <div class="code-box-label">Live <code>/health</code> JSON Response</div>
-              <pre id="health-json-output" class="code-box">{{ health | tojson(indent=2) }}</pre>
-            </div>
+            <div class="code-box-wrap"><div class="code-box-label"><span>Response payload</span><code>/health</code></div><pre id="health-json-output" class="code-box">{{ health | tojson(indent=2) }}</pre></div>
           </article>
         </section>
 
-        <!-- SECTION 3: API EXPLORER -->
         <section id="section-api-explorer" class="dashboard-section" aria-labelledby="api-heading">
           <div class="section-header">
-            <div>
-              <h2 id="api-heading">API Explorer</h2>
-              <p class="section-desc">Select any Flask endpoint and execute a live <code>fetch()</code> GET request.</p>
-            </div>
+            <div><span class="section-kicker">Development tools</span><h2 id="api-heading">API Explorer</h2><p class="section-desc">Execute registered Flask routes and inspect live responses.</p></div>
+            <span class="environment-badge"><span></span>Live connection</span>
           </div>
-
-          <article class="panel">
+          <article class="panel api-panel">
             <div class="api-toolbar">
-              <div class="api-select-group">
-                <label for="endpoint-select" class="meta-label">Select Endpoint</label>
-                <div class="api-input-row">
-                  <span class="method-badge">GET</span>
-                  <select id="endpoint-select" class="select-input">
-                    {% for ep in status.endpoints %}
-                    <option value="{{ ep.path }}">{{ ep.path }} — {{ ep.description }}</option>
-                    {% endfor %}
-                  </select>
-                  <button id="execute-selected-btn" type="button" class="btn btn-primary">
-                    Send GET Request
-                  </button>
-                </div>
-              </div>
-              <button id="copy-response-btn" type="button" class="btn btn-secondary">
-                Copy JSON Response
-              </button>
+              <div class="api-select-group"><label for="endpoint-select" class="meta-label">Select endpoint</label><div class="api-input-row"><span class="method-badge">GET</span><select id="endpoint-select" class="select-input">{% for ep in status.endpoints %}<option value="{{ ep.path }}">{{ ep.path }} — {{ ep.description }}</option>{% endfor %}</select><button id="execute-selected-btn" type="button" class="btn btn-primary">Send request</button></div></div>
+              <button id="copy-response-btn" type="button" class="btn btn-secondary">Copy response</button>
             </div>
-
             <div class="api-explorer-grid">
               <div class="endpoint-list">
                 {% for ep in status.endpoints %}
                 <div class="endpoint-item">
-                  <div class="endpoint-meta">
-                    <span class="method-badge">GET</span>
-                    <code class="endpoint-path">{{ ep.path }}</code>
-                  </div>
+                  <div class="endpoint-meta"><span class="method-badge">GET</span><code class="endpoint-path">{{ ep.path }}</code></div>
                   <p class="endpoint-desc">{{ ep.description }}</p>
-                  <button type="button" class="btn btn-secondary test-endpoint-btn" data-endpoint="{{ ep.path }}">
-                    Execute GET
-                  </button>
+                  <button type="button" class="btn btn-secondary test-endpoint-btn" data-endpoint="{{ ep.path }}">Execute</button>
                 </div>
                 {% endfor %}
               </div>
-
               <div class="response-viewer">
                 <div class="response-meta-bar">
-                  <div>
-                    <span class="meta-label">Method</span>
-                    <code id="api-resp-method">GET</code>
-                  </div>
-                  <div>
-                    <span class="meta-label">Endpoint</span>
-                    <code id="api-resp-url">/api/status</code>
-                  </div>
-                  <div>
-                    <span class="meta-label">HTTP Status</span>
-                    <span id="api-resp-status" class="http-badge">Ready</span>
-                  </div>
-                  <div>
-                    <span class="meta-label">Response Time</span>
-                    <code id="api-resp-time">-- ms</code>
-                  </div>
+                  <div><span class="meta-label">Method</span><code id="api-resp-method">GET</code></div>
+                  <div><span class="meta-label">Endpoint</span><code id="api-resp-url">/api/status</code></div>
+                  <div><span class="meta-label">HTTP status</span><span id="api-resp-status" class="http-badge">Ready</span></div>
+                  <div><span class="meta-label">Response time</span><code id="api-resp-time">-- ms</code></div>
                 </div>
-
-                <pre id="api-resp-body" class="code-box code-box-tall">Select an endpoint and click "Send GET Request" to inspect the live response.</pre>
+                <pre id="api-resp-body" class="code-box code-box-tall">Select an endpoint and send a request to inspect the live response.</pre>
               </div>
             </div>
           </article>
         </section>
 
-        <!-- SECTION 4: SYSTEM INFORMATION -->
         <section id="section-system-info" class="dashboard-section" aria-labelledby="system-heading">
-          <div class="section-header">
-            <div>
-              <h2 id="system-heading">System Information</h2>
-              <p class="section-desc">Safe runtime metadata collected from Python standard libraries.</p>
-            </div>
-            <span class="badge-outline">Read-Only</span>
-          </div>
-
-          <article class="panel">
-            <dl class="info-list">
-              <div class="info-row">
-                <dt>Python Version</dt>
-                <dd><code>{{ system.python_version }}</code></dd>
-              </div>
-              <div class="info-row">
-                <dt>Flask Version</dt>
-                <dd><code>{{ system.flask_version }}</code></dd>
-              </div>
-              <div class="info-row">
-                <dt>Operating System</dt>
-                <dd>{{ system.operating_system }} ({{ system.architecture }})</dd>
-              </div>
-              <div class="info-row">
-                <dt>Application Version</dt>
-                <dd><code>v{{ system.version }}</code></dd>
-              </div>
-              <div class="info-row">
-                <dt>Application Port</dt>
-                <dd><code>{{ system.server_host }}:{{ system.server_port }}</code></dd>
-              </div>
-              <div class="info-row">
-                <dt>Current Server Time</dt>
-                <dd><code id="system-server-time">{{ system.timestamp }}</code></dd>
-              </div>
-              <div class="info-row">
-                <dt>Execution Environment</dt>
-                <dd>
-                  <span class="env-tag">{{ system.environment.runtime_mode }}</span>
-                  <span class="env-tag">Debug: {{ 'On' if system.environment.debug_mode else 'Off' }}</span>
-                </dd>
-              </div>
+          <div class="section-header"><div><span class="section-kicker">Runtime</span><h2 id="system-heading">System Information</h2><p class="section-desc">Environment metadata collected through Python standard libraries.</p></div><span class="read-only-badge">Read only</span></div>
+          <article class="panel system-panel">
+            <dl class="info-grid">
+              <div class="info-row"><dt>Python version</dt><dd><code>{{ system.python_version }}</code></dd></div>
+              <div class="info-row"><dt>Flask version</dt><dd><code>{{ system.flask_version }}</code></dd></div>
+              <div class="info-row"><dt>Operating system</dt><dd>{{ system.operating_system }}</dd></div>
+              <div class="info-row"><dt>Architecture</dt><dd><code>{{ system.architecture }}</code></dd></div>
+              <div class="info-row"><dt>Application version</dt><dd><code>v{{ system.version }}</code></dd></div>
+              <div class="info-row"><dt>Server address</dt><dd><code>{{ system.server_host }}:{{ system.server_port }}</code></dd></div>
+              <div class="info-row"><dt>Server time</dt><dd><code id="system-server-time">{{ system.timestamp }}</code></dd></div>
+              <div class="info-row"><dt>Execution environment</dt><dd><span class="env-tag">{{ system.environment.runtime_mode }}</span><span class="env-tag">Debug {{ 'on' if system.environment.debug_mode else 'off' }}</span></dd></div>
             </dl>
           </article>
         </section>
 
-        <!-- SECTION 5: ABOUT PROJECT -->
         <section id="section-about-project" class="dashboard-section" aria-labelledby="project-heading">
-          <div class="section-header">
-            <div>
-              <h2 id="project-heading">About Project</h2>
-              <p class="section-desc">{{ project.description }}</p>
-            </div>
-          </div>
-
-          <article class="panel">
-            <div class="purpose-box">
-              <h3>Project Purpose</h3>
-              <p>{{ project.purpose }}</p>
-            </div>
-
-            <div>
-              <h3 class="sub-heading">Technology Stack</h3>
-              <div class="tech-pills">
-                {% for tech in project.technologies %}
-                <span class="tech-pill">{{ tech }}</span>
-                {% endfor %}
-              </div>
-            </div>
-
-            <div class="roles-grid">
-              {% for role in project.roles %}
-              <article class="role-card">
-                <h3>{{ role.title }}</h3>
-                <p>{{ role.summary }}</p>
-              </article>
-              {% endfor %}
-            </div>
+          <div class="section-header"><div><span class="section-kicker">Documentation</span><h2 id="project-heading">About Project</h2><p class="section-desc">{{ project.description }}</p></div></div>
+          <article class="panel about-panel">
+            <div class="purpose-box"><div class="purpose-icon" aria-hidden="true">DEV</div><div><span class="panel-kicker">Academic project</span><h3>Project purpose</h3><p>{{ project.purpose }}</p></div></div>
+            <div><h3 class="sub-heading">Technology stack</h3><div class="tech-pills">{% for tech in project.technologies %}<span class="tech-pill">{{ tech }}</span>{% endfor %}</div></div>
+            <div class="roles-grid">{% for role in project.roles %}<article class="role-card"><span class="role-number">0{{ loop.index }}</span><h3>{{ role.title }}</h3><p>{{ role.summary }}</p></article>{% endfor %}</div>
           </article>
         </section>
       </main>
 
-      <footer class="footer">
-        <span>{{ status.app_name }} &middot; Introduction to DevOps (ITD) Assignment</span>
-        <span>Python {{ status.python_version }} &middot; Flask {{ status.flask_version }} &middot; Docker</span>
-      </footer>
+      <footer class="footer"><span>{{ status.app_name }} · ITD Assignment</span><span>Python {{ status.python_version }} · Flask {{ status.flask_version }} · Docker</span></footer>
     </div>
   </div>
 
