@@ -1,8 +1,8 @@
-"""Flask Docker Control Center — Version 2.
+"""Flask Docker Control Center — Version 2.0.
 
-Upgraded Python/Flask backend providing the interactive DevOps control dashboard,
+Python/Flask backend providing the interactive developer control dashboard,
 health monitoring, system runtime metadata, and API explorer endpoints while
-preserving the original `/` and `/health` behavior.
+preserving original v1 `/` and `/health` compatibility.
 """
 
 from datetime import datetime, timezone
@@ -11,10 +11,10 @@ import os
 import platform
 import time
 
-from flask import Flask, jsonify, render_template
+from flask import Flask, jsonify, render_template, request
 
 APP_NAME = "Flask Docker Control Center"
-APP_VERSION = "2.0.0"
+APP_VERSION = "2.0"
 APP_HOST = "0.0.0.0"
 APP_PORT = int(os.environ.get("PORT", 5000))
 WELCOME_MESSAGE = "Hello! Welcome to the Python Flask Docker App."
@@ -22,7 +22,7 @@ APP_START_TIME = time.monotonic()
 
 
 def get_server_timestamp() -> str:
-    """Return the current UTC server timestamp in ISO-8601 format."""
+    """Return the current UTC server timestamp."""
     return datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M:%S UTC")
 
 
@@ -35,7 +35,7 @@ def get_flask_version() -> str:
 
 
 def is_running_in_docker() -> bool:
-    """Detect whether the application is running inside a Docker container."""
+    """Detect whether the application is executing inside a Docker container."""
     return os.path.exists("/.dockerenv")
 
 
@@ -43,9 +43,9 @@ def get_registered_endpoints(flask_app: Flask) -> list[dict]:
     """Inspect Flask URL rules and return public application endpoints."""
     descriptions = {
         "/": "Renders the Flask Docker Control Center dashboard.",
-        "/health": "Returns application health status (compatible with v1).",
-        "/api/status": "Returns live application status, uptime, and endpoint count.",
-        "/api/info": "Returns Python/Flask runtime metadata and project info.",
+        "/health": "Returns v1-compatible application health status JSON.",
+        "/api/status": "Returns live overview status, versions, uptime, and endpoints.",
+        "/api/info": "Returns Python/Flask system metadata and project information.",
     }
     endpoints = []
     for rule in sorted(flask_app.url_map.iter_rules(), key=lambda r: r.rule):
@@ -64,16 +64,19 @@ def get_registered_endpoints(flask_app: Flask) -> list[dict]:
 
 
 def perform_health_check(flask_app: Flask) -> dict:
-    """Run backend health checks and return a v1-compatible health payload."""
+    """Run backend health checks and return a v1-compatible JSON payload."""
     uptime_seconds = round(time.monotonic() - APP_START_TIME, 2)
-    template_path = os.path.join(flask_app.root_path, flask_app.template_folder or "templates", "index.html")
+    template_path = os.path.join(
+        flask_app.root_path,
+        flask_app.template_folder or "templates",
+        "index.html",
+    )
     template_ready = os.path.isfile(template_path)
 
-    is_healthy = template_ready
     return {
-        "status": "ok" if is_healthy else "degraded",
-        "healthy": is_healthy,
-        "message": "Flask app is running" if is_healthy else "Dashboard template missing",
+        "status": "ok" if template_ready else "degraded",
+        "message": "Flask app is running" if template_ready else "Dashboard template missing",
+        "healthy": template_ready,
         "app_name": APP_NAME,
         "version": APP_VERSION,
         "uptime_seconds": uptime_seconds,
@@ -92,11 +95,13 @@ def get_application_status(flask_app: Flask) -> dict:
     return {
         "app_name": APP_NAME,
         "welcome_message": WELCOME_MESSAGE,
+        "version": APP_VERSION,
         "status": "Healthy" if health_data["healthy"] else "Unhealthy",
         "status_code": health_data["status"],
         "backend": "Python + Flask",
-        "version": APP_VERSION,
         "port": APP_PORT,
+        "python_version": platform.python_version(),
+        "flask_version": get_flask_version(),
         "timestamp": get_server_timestamp(),
         "uptime_seconds": health_data["uptime_seconds"],
         "endpoint_count": len(endpoints),
@@ -105,17 +110,18 @@ def get_application_status(flask_app: Flask) -> dict:
 
 
 def get_system_info(flask_app: Flask) -> dict:
-    """Collect safe Python, Flask, and container runtime details."""
+    """Collect safe Python, Flask, OS, and container runtime details."""
     return {
         "app_name": APP_NAME,
         "version": APP_VERSION,
         "python_version": platform.python_version(),
         "flask_version": get_flask_version(),
+        "operating_system": f"{platform.system()} {platform.release()}",
+        "architecture": platform.machine(),
         "server_host": APP_HOST,
         "server_port": APP_PORT,
+        "timestamp": get_server_timestamp(),
         "environment": {
-            "os": f"{platform.system()} {platform.release()}",
-            "architecture": platform.machine(),
             "containerized": is_running_in_docker(),
             "runtime_mode": "Docker Container" if is_running_in_docker() else "Local Host",
             "debug_mode": flask_app.debug,
@@ -126,27 +132,48 @@ def get_system_info(flask_app: Flask) -> dict:
 def get_project_info() -> dict:
     """Return structured educational details for the DevOps academic project."""
     return {
-        "purpose": (
-            "Demonstrate an end-to-end Python Flask web service managed with Git/GitHub "
-            "version control and packaged as a portable Docker container."
+        "description": (
+            "Flask Docker Control Center is a lightweight Python and Flask web dashboard "
+            "built for the Introduction to DevOps (ITD) academic assignment."
         ),
-        "technologies": ["Python 3", "Flask", "Jinja2", "HTML5 / CSS3 / JavaScript", "Git & GitHub", "Docker"],
+        "purpose": (
+            "Demonstrate end-to-end Python web development, automated testing, Git and GitHub "
+            "collaboration via feature branches and Pull Requests, and portable Docker packaging."
+        ),
+        "technologies": [
+            "Python 3",
+            "Flask",
+            "Jinja2",
+            "HTML5",
+            "CSS3",
+            "JavaScript (fetch API)",
+            "Git & GitHub",
+            "Docker",
+        ],
         "roles": [
             {
-                "title": "Python & Flask",
-                "summary": "Powers the web server, REST/JSON APIs, health checks, system metrics, and HTML template rendering.",
+                "title": "How Flask Works",
+                "summary": (
+                    "Flask handles HTTP routing, renders dynamic Jinja2 HTML templates via "
+                    "render_template(), executes Python system and health checks, and returns "
+                    "structured JSON API responses through jsonify()."
+                ),
             },
             {
-                "title": "Git & GitHub",
-                "summary": "Tracks code history across commits, isolates upgrades on feature branches, and merges changes via Pull Requests.",
+                "title": "How Docker Packages the Application",
+                "summary": (
+                    "The Dockerfile uses python:3.12-slim, installs dependencies from "
+                    "requirements.txt, copies the app source into /app, exposes port 5000, "
+                    "and runs app.py inside an isolated, reproducible container."
+                ),
             },
             {
-                "title": "Docker",
-                "summary": "Packages the Flask app and requirements.txt into an isolated image so it runs identically on any machine.",
-            },
-            {
-                "title": "Containerization Flow",
-                "summary": "Dockerfile installs Python dependencies, copies app files, exposes port 5000, and maps host port 5000 to the container.",
+                "title": "How Git & GitHub Are Used",
+                "summary": (
+                    "Git tracks every commit locally while GitHub hosts the remote repository. "
+                    "Changes are developed on feature branches and merged into main cleanly "
+                    "through Pull Requests."
+                ),
             },
         ],
     }
@@ -173,7 +200,7 @@ def create_app() -> Flask:
 
     @flask_app.route("/health")
     def health():
-        """Return JSON health status (backwards-compatible with v1)."""
+        """Return v1-compatible JSON health status."""
         health_data = perform_health_check(flask_app)
         http_code = 200 if health_data["healthy"] else 503
         return jsonify(health_data), http_code
@@ -193,6 +220,13 @@ def create_app() -> Flask:
             "timestamp": get_server_timestamp(),
         }
         return jsonify(payload), 200
+
+    @flask_app.errorhandler(404)
+    def handle_not_found(_error):
+        """Return JSON for missing API paths and standard 404 otherwise."""
+        if request.path.startswith("/api/"):
+            return jsonify({"error": "Endpoint not found", "path": request.path}), 404
+        return jsonify({"error": "Not found", "path": request.path}), 404
 
     return flask_app
 

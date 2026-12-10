@@ -1,23 +1,25 @@
-# Flask Docker Control Center (v2)
+# Flask Docker Control Center (v2.0)
 
 ## 1. Project Overview
-**Flask Docker Control Center** is an Introduction to DevOps (ITD) academic project demonstrating end-to-end Python Flask application development, Git & GitHub version control (feature branches + Pull Requests), automated testing, and Docker containerization.
+**Flask Docker Control Center** is an Introduction to DevOps (ITD) project-level assignment demonstrating Python + Flask application development, Git & GitHub version control, automated testing, and Docker containerization.
 
-Version 2 upgrades the original beginner Flask service into an interactive developer dashboard while keeping all original v1 routes (`/` and `/health`) backwards-compatible.
+- **Original Assignment (v1):** Minimal Flask service on port `5000` (`/` welcome message and `/health` JSON check), built as `flask-docker-app:v1` and merged via Pull Request #1.
+- **Dashboard Upgrade (v2.0):** Upgrades the backend and UI into a full developer control dashboard while preserving `GET /` and `GET /health` compatibility.
 
 ## 2. Application Features
-- **Overview Dashboard:** Displays application name, live backend health status, Python + Flask stack, version (`2.0.0`), port (`5000`), server timestamp, and dynamic endpoint count.
-- **Application Health Monitoring:** Live `/health` checks with manual refresh and automatic 10-second polling, showing the raw JSON payload and last check time.
-- **API Explorer:** Interactive tester using `fetch()` to call `GET /`, `GET /health`, `GET /api/status`, and `GET /api/info` with status code, response time (`ms`), and formatted output.
-- **System Information:** Safe runtime details retrieved from Python (`python_version`, `flask_version`, OS, architecture, container detection).
-- **Project & DevOps Architecture:** Summarizes the purpose and roles of Python/Flask, Git/GitHub, and Docker.
+- **Sidebar & Top Navigation:** Working navigation between **Overview**, **Health Monitor**, **API Explorer**, **System Information**, and **About Project**.
+- **Application Overview:** Displays application name, version (`2.0`), live status, Python + Flask backend, port (`5000`), Python version, Flask version, and live server timestamp.
+- **Health Monitor:** Polls `GET /health` with manual refresh, 10-second auto-refresh, latest timestamp, raw JSON payload, and unreachable error handling.
+- **API Explorer:** Select or click `GET /`, `GET /health`, `GET /api/status`, or `GET /api/info` to execute live `fetch()` requests, view status/response time/JSON, and copy the response.
+- **System Information:** Displays Python version, Flask version, OS, app version, port, and current server time without exposing secrets.
+- **About Project:** Explains project purpose, tech stack, Flask, Docker packaging, and Git/GitHub workflow.
 
 ## 3. Technologies Used
-- **Backend:** Python 3, Flask (`3.1.0` / `3.x`), Jinja2 templates, built-in `unittest`
-- **Frontend:** HTML5, CSS3, vanilla JavaScript (`fetch()`)
-- **DevOps:** Git, GitHub, Docker (`Dockerfile`, `requirements.txt`)
+- **Backend:** Python 3, Flask, Jinja2, `unittest`
+- **Frontend:** HTML5, CSS3, JavaScript (`fetch()` API)
+- **DevOps:** Git, GitHub, Docker
 
-## 4. Project Structure
+## 4. Directory Structure
 ```text
 flask-docker-app/
 ├── app.py
@@ -39,24 +41,24 @@ flask-docker-app/
 
 ## 5. Prerequisites
 - Python 3.10+ and `pip`
-- Git & GitHub account (with `gh` CLI or browser)
+- Git & GitHub account
 - Docker Desktop
 
-## 6. Installation Instructions
+## 6. Installation
 ```bash
 git clone https://github.com/subhadeepcodes886/flask-docker-app.git
 cd flask-docker-app
 pip install -r requirements.txt
 ```
 
-## 7. How to Run Locally
+## 7. Local Execution
 ```bash
 python app.py
 ```
-Then open `http://localhost:5000` in your browser.
+Open `http://localhost:5000` in your browser.
 
-## 8. Git & GitHub Workflow Used
-Original v1 assignment workflow (preserved on `main`):
+## 8. Git Workflow
+**Original Assignment (preserved on `main`):**
 ```bash
 git init -b main
 git config user.name "subhadeepcodes886"
@@ -70,82 +72,64 @@ git checkout -b feature/add-health-route
 git add app.py
 git commit -m "Add /health endpoint on feature branch"
 git push -u origin feature/add-health-route
-# Merged via Pull Request #1 on GitHub
+# Merged into main via Pull Request #1
 ```
 
-Version 2 upgrade workflow:
+**Version 2 Dashboard Upgrade (`feature/dashboard-upgrade`):**
 ```bash
 git checkout -b feature/dashboard-upgrade
 git status
 git add .
-git commit -m "Upgrade app to Flask Docker Control Center v2 with tests and UI"
+git commit -m "Upgrade Flask app with interactive developer dashboard"
 git push -u origin feature/dashboard-upgrade
-# Open Pull Request to merge feature/dashboard-upgrade -> main
 ```
 
 ## 9. Docker Build Commands
-Original v1 build:
 ```bash
+# Original V1 image (preserved)
 docker build -t flask-docker-app:v1 .
-```
-Upgraded v2 build:
-```bash
+
+# Upgraded V2 image
 docker build -t flask-docker-app:v2 .
 docker images flask-docker-app
 ```
 
 ## 10. Docker Run Commands
-Original v1 run:
 ```bash
+# Original V1 container on port 5000
 docker run -d -p 5000:5000 --name my-flask-app flask-docker-app:v1
+
+# Upgraded V2 container on host port 5001 (keeps V1 running on 5000)
+docker run -d -p 5001:5000 --name my-flask-app-v2 flask-docker-app:v2
 ```
-Upgraded v2 run:
-```bash
-docker run -d -p 5000:5000 --name my-flask-app flask-docker-app:v2
-```
-Open `http://localhost:5000` in your browser.
+Open `http://localhost:5001` for V2 (and `http://localhost:5000` for V1).
 
 ## 11. Container Management Commands
 ```bash
 docker ps
-docker logs my-flask-app
-docker stop my-flask-app
-docker start my-flask-app
-docker rm -f my-flask-app
+docker logs my-flask-app-v2
+docker stop my-flask-app-v2
+docker start my-flask-app-v2
+docker rm -f my-flask-app-v2
 ```
 
-## 12. Available Flask API Endpoints
-| Method | Path | Description |
+## 12. API Endpoints
+| Method | Endpoint | Description |
 | --- | --- | --- |
-| `GET` | `/` | Renders the Flask Docker Control Center dashboard (`index.html`). |
-| `GET` | `/health` | Returns v1-compatible JSON health status (`status: "ok"`, `message: "Flask app is running"`). |
-| `GET` | `/api/status` | Returns live overview status, uptime, server timestamp, and endpoint count. |
-| `GET` | `/api/info` | Returns Python/Flask runtime metadata, endpoints list, and project details. |
+| `GET` | `/` | Renders the Flask Docker Control Center HTML dashboard. |
+| `GET` | `/health` | Returns v1-compatible JSON (`status: "ok"`, `message: "Flask app is running"`). |
+| `GET` | `/api/status` | Returns overview status, Python/Flask versions, port, uptime, and endpoint count. |
+| `GET` | `/api/info` | Returns system info, endpoint catalog, and project DevOps metadata. |
 
-## 13. How to Test the Application
-Run the automated unit tests:
+## 13. Testing Instructions
+Run the automated Flask test suite:
 ```bash
 python -m unittest discover -s tests -v
 ```
-Test live HTTP endpoints (in PowerShell use `curl.exe`, or `curl` on Linux/macOS):
+Verify live Docker V2 endpoints (in PowerShell use `curl.exe`):
 ```bash
-curl.exe http://localhost:5000/health
-curl.exe http://localhost:5000/api/status
-curl.exe http://localhost:5000/api/info
+curl.exe http://localhost:5001
+curl.exe http://localhost:5001/health
+curl.exe http://localhost:5001/api/status
+curl.exe http://localhost:5001/api/info
 ```
-
-## 14. Expected Outputs
-- `python -m unittest discover -s tests -v` -> All 5 tests pass (`OK`).
-- `GET /` -> HTTP `200` with the Flask Docker Control Center HTML dashboard.
-- `GET /health` -> HTTP `200` JSON:
-  ```json
-  {
-    "status": "ok",
-    "healthy": true,
-    "message": "Flask app is running",
-    "app_name": "Flask Docker Control Center",
-    "version": "2.0.0"
-  }
-  ```
-- `GET /api/status` -> HTTP `200` JSON with `app_name`, `backend`, `version`, `port`, `timestamp`, and `endpoint_count`.
-- `GET /api/info` -> HTTP `200` JSON with `system`, `endpoints`, and `project` objects.

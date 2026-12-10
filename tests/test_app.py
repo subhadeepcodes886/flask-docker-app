@@ -1,4 +1,4 @@
-"""Automated tests for Flask Docker Control Center (Version 2)."""
+"""Automated tests for Flask Docker Control Center (Version 2.0)."""
 
 import unittest
 
@@ -13,14 +13,20 @@ class FlaskControlCenterTestCase(unittest.TestCase):
         self.app.config["TESTING"] = True
         self.client = self.app.test_client()
 
-    def test_homepage_returns_200_and_dashboard_content(self):
+    def test_homepage_returns_200_and_renders_dashboard_sections(self):
         response = self.client.get("/")
         self.assertEqual(response.status_code, 200)
         html = response.get_data(as_text=True)
-        self.assertIn(APP_NAME, html)
-        self.assertIn(WELCOME_MESSAGE, html)
-        self.assertIn("API Explorer", html)
-        self.assertIn("Application Health Monitoring", html)
+        for expected in (
+            APP_NAME,
+            WELCOME_MESSAGE,
+            "Overview",
+            "Health Monitor",
+            "API Explorer",
+            "System Information",
+            "About Project",
+        ):
+            self.assertIn(expected, html)
 
     def test_health_endpoint_returns_200_and_v1_compatible_json(self):
         response = self.client.get("/health")
@@ -30,6 +36,7 @@ class FlaskControlCenterTestCase(unittest.TestCase):
         self.assertEqual(data["status"], "ok")
         self.assertEqual(data["message"], "Flask app is running")
         self.assertTrue(data["healthy"])
+        self.assertEqual(data["version"], APP_VERSION)
         self.assertIn("timestamp", data)
         self.assertEqual(data["checks"]["flask_server"], "pass")
         self.assertEqual(data["checks"]["dashboard_template"], "pass")
@@ -42,8 +49,10 @@ class FlaskControlCenterTestCase(unittest.TestCase):
         self.assertEqual(data["version"], APP_VERSION)
         self.assertEqual(data["backend"], "Python + Flask")
         self.assertEqual(data["port"], APP_PORT)
-        self.assertGreaterEqual(data["endpoint_count"], 4)
+        self.assertIn("python_version", data)
+        self.assertIn("flask_version", data)
         self.assertIn("timestamp", data)
+        self.assertGreaterEqual(data["endpoint_count"], 4)
 
     def test_api_info_endpoint(self):
         response = self.client.get("/api/info")
@@ -54,6 +63,7 @@ class FlaskControlCenterTestCase(unittest.TestCase):
         self.assertIn("project", data)
         self.assertIn("python_version", data["system"])
         self.assertIn("flask_version", data["system"])
+        self.assertIn("operating_system", data["system"])
         self.assertEqual(data["system"]["server_port"], APP_PORT)
         paths = {ep["path"] for ep in data["endpoints"]}
         self.assertTrue({"/", "/health", "/api/status", "/api/info"}.issubset(paths))
@@ -63,6 +73,12 @@ class FlaskControlCenterTestCase(unittest.TestCase):
             self.assertEqual(css_resp.status_code, 200)
         with self.client.get("/static/js/script.js") as js_resp:
             self.assertEqual(js_resp.status_code, 200)
+
+    def test_unknown_api_endpoint_returns_json_404(self):
+        response = self.client.get("/api/does-not-exist")
+        self.assertEqual(response.status_code, 404)
+        data = response.get_json()
+        self.assertEqual(data["error"], "Endpoint not found")
 
 
 if __name__ == "__main__":
